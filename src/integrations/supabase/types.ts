@@ -14,6 +14,25 @@ export type Database = {
   }
   public: {
     Tables: {
+      calendar_cache: {
+        Row: {
+          events: NonNullable<Json>
+          fetched_at: string
+          id: string
+        }
+        ComputedFields: never
+        Insert: {
+          events?: NonNullable<Json>
+          fetched_at?: string
+          id: string
+        }
+        Update: {
+          events?: NonNullable<Json>
+          fetched_at?: string
+          id?: string
+        }
+        Relationships: []
+      }
       night_calls: {
         Row: {
           call_date: string

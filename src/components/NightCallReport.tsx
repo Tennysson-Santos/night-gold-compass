@@ -1,6 +1,7 @@
 import ReactMarkdown from "react-markdown";
 import type { NightCall } from "@/lib/nightcall.functions";
 import type { Quote } from "@/lib/nightcall";
+import { AgendaList } from "./AgendaList";
 
 const fmt = (n: number, dp = 2) => n.toLocaleString("pt-BR", { minimumFractionDigits: dp, maximumFractionDigits: dp });
 const pct = (n: number) => `${n >= 0 ? "+" : ""}${n.toFixed(2)}%`;
@@ -102,6 +103,14 @@ export function NightCallReport({ call }: { call: NightCall }) {
           <QuoteRow q={d.usdjpy} />
           <QuoteRow q={d.audusd} dp={4} />
           <QuoteRow q={d.tnx} />
+          {d.agenda && (
+            <>
+              <div className="label mb-1 mt-6">Agenda de hoje (alto/médio impacto)</div>
+              <AgendaList events={d.agenda.today} onlyImportant />
+              <div className="label mb-1 mt-4">Agenda de amanhã (alto/médio impacto)</div>
+              <AgendaList events={d.agenda.tomorrow} onlyImportant />
+            </>
+          )}
           <div className="label mb-2 mt-6">Cenário para a noite</div>
           <div className="prose-call">
             <ReactMarkdown>{call.scenario}</ReactMarkdown>

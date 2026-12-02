@@ -1,4 +1,4 @@
-import { createFileRoute, useRouter } from "@tanstack/react-router";
+import { createFileRoute, useHydrated, useRouter } from "@tanstack/react-router";
 import { queryOptions, useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
@@ -31,6 +31,7 @@ function Index() {
   const router = useRouter();
   const gen = useServerFn(generateCall);
   const [err, setErr] = useState<string | null>(null);
+  const hydrated = useHydrated();
   const m = useMutation({
     mutationFn: () => gen(),
     onSuccess: async (r) => {
@@ -56,7 +57,7 @@ function Index() {
             </h1>
             {data.call && !isToday && <p className="mt-1 text-sm text-muted-foreground">Este é o último relatório. Gere o de hoje.</p>}
           </div>
-          <button onClick={() => m.mutate()} disabled={m.isPending} className="btn-gold">
+          <button onClick={() => m.mutate()} disabled={!hydrated || m.isPending} className="btn-gold">
             {label}
           </button>
         </div>

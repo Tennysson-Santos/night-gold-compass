@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import type { NightCallData } from "./nightcall";
-import { db, fetchMarket, writeScenario } from "./nightcall.server";
+import { agendaFor, type NightCallData } from "./nightcall";
+import { db, fetchCalendar, fetchMarket, writeScenario } from "./nightcall.server";
 
 export type NightCall = {
   callDate: string;
@@ -56,6 +56,11 @@ export const generateCall = createServerFn({ method: "POST" }).handler(async () 
     console.error(e);
     return { ok: false as const, error: "Não consegui buscar as cotações agora. Tente novamente em alguns minutos." };
   }
+  try {
+    market.agenda = agendaFor(await fetchCalendar(), date);
+  } catch (e) {
+    console.error(e);
+  }
   let scenario = "";
   try {
     scenario = await writeScenario(market, date);
@@ -80,4 +85,11 @@ export const generateCall = createServerFn({ method: "POST" }).handler(async () 
     return { ok: false as const, error: "Não foi possível salvar o relatório." };
   }
   return { ok: true as const, date };
+});
+
+export const getAgenda = createServerFn({ method: "GET" }).handler(async () => {
+  const today = todayBR();
+  const events = await fetchCalendar();
+  if (events.length === 0) return { today, error: "Agenda indisponível no momento.", agenda: { today: [], tomorrow: [] } };
+  return { today, error: null as string | null, agenda: agendaFor(events, today) };
 });

@@ -10,12 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AgendaRouteImport } from './routes/agenda'
 import { Route as HistoricoRouteImport } from './routes/historico'
 import { Route as CallDateRouteImport } from './routes/call/$date'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AgendaRoute = AgendaRouteImport.update({
+  id: '/agenda',
+  path: '/agenda',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HistoricoRoute = HistoricoRouteImport.update({
@@ -31,30 +37,34 @@ const CallDateRoute = CallDateRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/agenda': typeof AgendaRoute
   '/historico': typeof HistoricoRoute
   '/call/$date': typeof CallDateRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/agenda': typeof AgendaRoute
   '/historico': typeof HistoricoRoute
   '/call/$date': typeof CallDateRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/agenda': typeof AgendaRoute
   '/historico': typeof HistoricoRoute
   '/call/$date': typeof CallDateRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/historico' | '/call/$date'
+  fullPaths: '/' | '/agenda' | '/historico' | '/call/$date'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/historico' | '/call/$date'
-  id: '__root__' | '/' | '/historico' | '/call/$date'
+  to: '/' | '/agenda' | '/historico' | '/call/$date'
+  id: '__root__' | '/' | '/agenda' | '/historico' | '/call/$date'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AgendaRoute: typeof AgendaRoute
   HistoricoRoute: typeof HistoricoRoute
   CallDateRoute: typeof CallDateRoute
 }
@@ -66,6 +76,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/agenda': {
+      id: '/agenda'
+      path: '/agenda'
+      fullPath: '/agenda'
+      preLoaderRoute: typeof AgendaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/historico': {
@@ -87,6 +104,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AgendaRoute: AgendaRoute,
   HistoricoRoute: HistoricoRoute,
   CallDateRoute: CallDateRoute,
 }

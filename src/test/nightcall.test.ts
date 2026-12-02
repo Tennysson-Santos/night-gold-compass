@@ -36,3 +36,21 @@ describe("goldDirection", () => {
     expect(r.direction).toBe("NEUTRO");
   });
 });
+
+import { agendaFor, type EconEvent } from "../lib/nightcall";
+const ev = (title: string, country: string, time: string): EconEvent => ({ title, country, time, impact: "High", forecast: "", previous: "" });
+
+describe("agendaFor", () => {
+  const events = [
+    ev("CPI", "USD", "2026-12-01T08:30:00-05:00"),
+    ev("NFP", "USD", "2026-12-02T08:30:00-05:00"),
+    ev("Late US", "USD", "2026-12-01T22:30:00-05:00"),
+    ev("CAD GDP", "CAD", "2026-12-01T08:30:00-05:00"),
+    ev("Old", "USD", "2026-11-29T08:30:00-05:00"),
+  ];
+  it("splits today and next day by São Paulo date and drops irrelevant currencies", () => {
+    const a = agendaFor(events, "2026-12-01");
+    expect(a.today.map((e) => e.title)).toEqual(["CPI"]);
+    expect(a.tomorrow.map((e) => e.title)).toEqual(["Late US", "NFP"]);
+  });
+});

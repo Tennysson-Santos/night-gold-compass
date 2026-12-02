@@ -18,7 +18,40 @@ export type Confidence = "forte" | "moderada" | "fraca";
 
 export type Factor = { label: string; effect: "alta" | "baixa" | "neutro"; detail: string };
 
+export type EconEvent = {
+  title: string;
+  country: string;
+  time: string;
+  impact: string;
+  forecast: string;
+  previous: string;
+};
+
+export const AGENDA_COUNTRIES = ["USD", "CNY", "JPY", "AUD", "EUR", "GBP", "All"];
+
+/** Date (YYYY-MM-DD) of an instant in São Paulo time. */
+export function spDate(d: Date): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(d);
+}
+
+export function addDays(date: string, n: number): string {
+  const d = new Date(date + "T12:00:00Z");
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+
+/** Events for `today` and the next day (São Paulo dates), relevant currencies only, sorted by time. */
+export function agendaFor(events: EconEvent[], today: string): { today: EconEvent[]; tomorrow: EconEvent[] } {
+  const tomorrow = addDays(today, 1);
+  const rel = events
+    .filter((e) => AGENDA_COUNTRIES.includes(e.country))
+    .sort((a, b) => a.time.localeCompare(b.time) || 0);
+  const byDay = (day: string) => rel.filter((e) => spDate(new Date(e.time)) === day).sort((a, b) => new Date(a.time).getTime() - new Date(b.time).getTime());
+  return { today: byDay(today), tomorrow: byDay(tomorrow) };
+}
+
 export type NightCallData = {
+  agenda?: { today: EconEvent[]; tomorrow: EconEvent[] };
   gc: Quote;
   weekHigh: number;
   weekLow: number;

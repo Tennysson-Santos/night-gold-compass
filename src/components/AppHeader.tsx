@@ -11,6 +11,7 @@ export function AppHeader() {
         </Link>
         <nav className="flex gap-4 text-sm">
           <Link to="/" className="text-muted-foreground hover:text-foreground" activeProps={{ className: "text-gold" }} activeOptions={{ exact: true }}>Hoje</Link>
+          <Link to="/agenda" className="text-muted-foreground hover:text-foreground" activeProps={{ className: "text-gold" }}>Agenda</Link>
           <Link to="/historico" className="text-muted-foreground hover:text-foreground" activeProps={{ className: "text-gold" }}>Histórico</Link>
         </nav>
       </div>
