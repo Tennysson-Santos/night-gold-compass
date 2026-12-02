@@ -4,7 +4,9 @@
 App que gera, toda noite, um relatório de preparação para o pregão do ouro futuro (GC) na COMEX: cenário, níveis-chave e plano de operação.
 
 ## O que o usuário verá
-- **Página inicial (Nite Call de hoje)**: data, preço de fechamento do GC, variação, viés do dia (alta / baixa / neutro).
+- **Página inicial (Nite Call de hoje)**: data, preço de fechamento do GC e variação.
+- **Regime de mercado**: selo grande **RISK ON** ou **RISK OFF** (ou Neutro), com o motivo (ex.: VIX subindo + iene forte + AUD caindo = Risk Off).
+- **Direção provável do ouro**: sinal **COMPRA**, **VENDA** ou **NEUTRO**, com grau de confiança (fraca / moderada / forte) e a explicação dos fatores a favor e contra.
 - **Níveis-chave**: máxima/mínima do dia anterior, pivôs (P, R1–R3, S1–S3), máxima/mínima da semana, níveis redondos.
 - **Cenário do dia**: texto gerado por IA com contexto macro (dólar, juros, agenda econômica), cenário de alta e de baixa, com gatilhos de entrada, alvos e stops.
 - **Painel de correlações**: VIX, DXY, JPY/USD e AUD/USD com fechamento, variação do dia e leitura do impacto no ouro (ex.: DXY subindo = pressão de baixa; VIX subindo = busca por proteção; iene forte = aversão a risco; AUD acompanha commodities).
@@ -23,7 +25,8 @@ Fechamento do dia -> usuário informa OHLC (ou busca automática) -> cálculo do
 ## Detalhes técnicos
 - Lovable Cloud: tabela `nite_calls` (data, OHLC do GC, pivôs, valores de VIX/DXY/JPYUSD/AUDUSD, notas macro, viés, texto do cenário, eventos).
 - Cálculo de pivôs clássicos no código (testes unitários para as fórmulas).
-- Viés combinado: pontuação simples a partir da direção de DXY, VIX, JPY e AUD (com testes), entregue à IA junto com os níveis.
+- Regime: Risk Off quando VIX sobe, JPY se fortalece e AUD cai; Risk On no oposto; Neutro quando sinais se dividem.
+- Direção do ouro: pontuação a partir da direção de DXY, VIX, JPY e AUD somada ao regime e à posição do preço frente aos pivôs, gerando Compra/Venda/Neutro com confiança (com testes), entregue à IA junto com os níveis.
 - Texto do cenário via Lovable AI Gateway em função de servidor.
 - Rotas: `/` (relatório mais recente), `/historico`, `/call/$data`.
 - Dados de preço: primeira versão com entrada manual de OHLC; integração com fonte de cotações (ex.: API de mercado) fica como etapa opcional, pois exige chave.
@@ -32,3 +35,6 @@ Fechamento do dia -> usuário informa OHLC (ou busca automática) -> cálculo do
 - Busca automática de cotações do GC, VIX, DXY, JPY e AUD.
 - Envio do relatório por e-mail ou Telegram toda noite.
 - Gráfico de candles com os níveis desenhados.
+
+
+Aviso no app: o relatório é análise, não recomendação de investimento.
