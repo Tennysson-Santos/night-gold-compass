@@ -68,7 +68,9 @@ export const generateCall = createServerFn({ method: "POST" }).handler(async () 
     console.error(e);
     scenario = "_O texto do cenário não pôde ser gerado agora. Os níveis e sinais abaixo foram calculados normalmente — clique em Atualizar para tentar de novo._";
   }
-  const { error } = await db().from("night_calls").upsert(
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  // Writes go through the server only; visitors can read but never write night_calls directly.
+  const { error } = await supabaseAdmin.from("night_calls").upsert(
     {
       call_date: date,
       data: market as never,
