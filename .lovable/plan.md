@@ -13,12 +13,14 @@ App que gera, toda noite, um relatório de preparação para o pregão do ouro f
 - **Macroeconomia**: juros dos EUA, inflação, postura do Fed e agenda do dia, resumidos em como afetam o ouro.
 - **Agenda**: eventos econômicos relevantes do dia seguinte (inserção manual no início).
 - **Histórico**: lista dos relatórios anteriores para consulta.
-- Botão **"Gerar Nite Call"**: o usuário informa OHLC do GC e o fechamento/variação de VIX, DXY, JPY/USD e AUD/USD e gera o relatório.
+- Botão **"Gerar Nite Call de hoje"** no topo da página: um clique e o app busca sozinho as cotações mais recentes de GC, VIX, DXY, JPY/USD e AUD/USD, calcula níveis, Risk On/Off e sinal de Compra/Venda, e escreve o relatório da noite.
+- Se já existir relatório da noite, o botão vira **"Atualizar"** e substitui pelo mais recente.
+- Foco na sessão noturna (Ásia/abertura do Globex): níveis e cenário pensados para operar à noite.
 - Visual escuro, estilo terminal de trading, com destaques em dourado.
 
 ## Fluxo
 ```text
-Fechamento do dia -> usuário informa OHLC (ou busca automática) -> cálculo dos pivôs
+Toda noite: clique em Gerar -> busca automática das cotações -> cálculo dos pivôs
 -> IA escreve cenário e plano -> relatório salvo -> aparece na home e no histórico
 ```
 
@@ -29,10 +31,10 @@ Fechamento do dia -> usuário informa OHLC (ou busca automática) -> cálculo do
 - Direção do ouro: pontuação a partir da direção de DXY, VIX, JPY e AUD somada ao regime e à posição do preço frente aos pivôs, gerando Compra/Venda/Neutro com confiança (com testes), entregue à IA junto com os níveis.
 - Texto do cenário via Lovable AI Gateway em função de servidor.
 - Rotas: `/` (relatório mais recente), `/historico`, `/call/$data`.
-- Dados de preço: primeira versão com entrada manual de OHLC; integração com fonte de cotações (ex.: API de mercado) fica como etapa opcional, pois exige chave.
+- Cotações buscadas no servidor de fonte pública de mercado (símbolos GC=F, ^VIX, DX-Y.NYB, JPY=X, AUDUSD=X), sem chave; se a busca falhar, aparece um formulário para digitar os valores manualmente.
 
 ## Ideias opcionais
-- Busca automática de cotações do GC, VIX, DXY, JPY e AUD.
+- Geração automática em horário fixo toda noite, sem precisar clicar.
 - Envio do relatório por e-mail ou Telegram toda noite.
 - Gráfico de candles com os níveis desenhados.
 
