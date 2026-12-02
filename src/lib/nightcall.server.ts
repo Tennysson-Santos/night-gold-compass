@@ -1,5 +1,4 @@
 import { createClient } from "@supabase/supabase-js";
-import { streamResponse } from "@lovable.dev/ai-gateway";
 import type { Database } from "@/integrations/supabase/types";
 import { buildNightCall, type EconEvent, type NightCallData, type Quote } from "./nightcall";
 
@@ -68,18 +67,26 @@ Regime calculado: ${d.regime} (${d.regimeReasons.join("; ")})
 Direção calculada do ouro: ${d.direction}, confiança ${d.confidence}
 ${agendaBrief(d.agenda)}`;
 
-  const stream = await streamResponse({
-    model: "openai/gpt-6.1-sol",
-    instructions:
-      "Você é um analista de ouro (GC/COMEX) escrevendo o 'Night Call': preparação para operar a sessão noturna (Ásia/Globex). Escreva em português do Brasil, direto, em Markdown simples com estas seções: '## Contexto macro' (dólar, juros, Fed, inflação e como afetam o ouro, com base nos dados e na agenda econômica fornecida), '## Leitura de risco' (explique o Risk On/Off), '## Plano para a noite' com '**Cenário comprador**' e '**Cenário vendedor**', cada um com gatilho, alvos e stop usando os níveis dados, e '## Agenda que importa' (eventos de alto impacto de hoje à noite e amanhã, com horário de Brasília e o efeito provável no ouro se vier acima ou abaixo da projeção; se não houver, diga isso) e '## O que observar' (3 a 5 itens). Seja coerente com a direção calculada. Não invente números de preço além dos fornecidos; não cite notícias específicas que você não pode confirmar. Máximo de 450 palavras.",
-    input: brief,
-    reasoning: { effort: "low" },
+  const apiKey = process.env["OPENAI_API_KEY"];
+  if (!apiKey) throw new Error("OPENAI_API_KEY não configurada.");
+
+  const res = await fetch("https://api.openai.com/v1/responses", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      model: process.env["OPENAI_MODEL"] ?? "gpt-4o-mini",
+      instructions:
+        "Você é um analista de ouro (GC/COMEX) escrevendo o 'Night Call': preparação para operar a sessão noturna (Ásia/Globex). Escreva em português do Brasil, direto, em Markdown simples com estas seções: '## Contexto macro' (dólar, juros, Fed, inflação e como afetam o ouro, com base nos dados e na agenda econômica fornecida), '## Leitura de risco' (explique o Risk On/Off), '## Plano para a noite' com '**Cenário comprador**' e '**Cenário vendedor**', cada um com gatilho, alvos e stop usando os níveis dados, e '## Agenda que importa' (eventos de alto impacto de hoje à noite e amanhã, com horário de Brasília e o efeito provável no ouro se vier acima ou abaixo da projeção; se não houver, diga isso) e '## O que observar' (3 a 5 itens). Seja coerente com a direção calculada. Não invente números de preço além dos fornecidos; não cite notícias específicas que você não pode confirmar. Máximo de 450 palavras.",
+      input: brief,
+    }),
   });
-  let text = "";
-  for await (const ev of stream) {
-    if (ev.type === "response.output_text.delta") text += ev.delta;
-  }
-  return text.trim();
+  if (!res.ok) throw new Error(`Falha ao gerar cenário (${res.status})`);
+  const json = (await res.json()) as { output_text?: string };
+  if (!json.output_text?.trim()) throw new Error("A IA não retornou texto para o cenário.");
+  return json.output_text.trim();
 }
 
 type FFRow = { title: string; country: string; date: string; impact: string; forecast?: string; previous?: string };
