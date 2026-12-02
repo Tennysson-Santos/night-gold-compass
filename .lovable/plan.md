@@ -1,10 +1,10 @@
-# Nite Call — Relatório noturno do Ouro (GC/COMEX)
+# Night Call — Relatório noturno do Ouro (GC/COMEX)
 
 ## Objetivo
 App que gera, toda noite, um relatório de preparação para o pregão do ouro futuro (GC) na COMEX: cenário, níveis-chave e plano de operação.
 
 ## O que o usuário verá
-- **Página inicial (Nite Call de hoje)**: data, preço de fechamento do GC e variação.
+- **Página inicial (Night Call de hoje)**: data, preço de fechamento do GC e variação.
 - **Regime de mercado**: selo grande **RISK ON** ou **RISK OFF** (ou Neutro), com o motivo (ex.: VIX subindo + iene forte + AUD caindo = Risk Off).
 - **Direção provável do ouro**: sinal **COMPRA**, **VENDA** ou **NEUTRO**, com grau de confiança (fraca / moderada / forte) e a explicação dos fatores a favor e contra.
 - **Níveis-chave**: máxima/mínima do dia anterior, pivôs (P, R1–R3, S1–S3), máxima/mínima da semana, níveis redondos.
@@ -13,7 +13,7 @@ App que gera, toda noite, um relatório de preparação para o pregão do ouro f
 - **Macroeconomia**: juros dos EUA, inflação, postura do Fed e agenda do dia, resumidos em como afetam o ouro.
 - **Agenda**: eventos econômicos relevantes do dia seguinte (inserção manual no início).
 - **Histórico**: lista dos relatórios anteriores para consulta.
-- Botão **"Gerar Nite Call de hoje"** no topo da página: um clique e o app busca sozinho as cotações mais recentes de GC, VIX, DXY, JPY/USD e AUD/USD, calcula níveis, Risk On/Off e sinal de Compra/Venda, e escreve o relatório da noite.
+- Botão **"Gerar Night Call de hoje"** no topo da página: um clique e o app busca sozinho as cotações mais recentes de GC, VIX, DXY, JPY/USD e AUD/USD, calcula níveis, Risk On/Off e sinal de Compra/Venda, e escreve o relatório da noite.
 - Se já existir relatório da noite, o botão vira **"Atualizar"** e substitui pelo mais recente.
 - Foco na sessão noturna (Ásia/abertura do Globex): níveis e cenário pensados para operar à noite.
 - Visual escuro, estilo terminal de trading, com destaques em dourado.
