@@ -7,9 +7,11 @@ App que gera, toda noite, um relatório de preparação para o pregão do ouro f
 - **Página inicial (Nite Call de hoje)**: data, preço de fechamento do GC, variação, viés do dia (alta / baixa / neutro).
 - **Níveis-chave**: máxima/mínima do dia anterior, pivôs (P, R1–R3, S1–S3), máxima/mínima da semana, níveis redondos.
 - **Cenário do dia**: texto gerado por IA com contexto macro (dólar, juros, agenda econômica), cenário de alta e de baixa, com gatilhos de entrada, alvos e stops.
+- **Painel de correlações**: VIX, DXY, JPY/USD e AUD/USD com fechamento, variação do dia e leitura do impacto no ouro (ex.: DXY subindo = pressão de baixa; VIX subindo = busca por proteção; iene forte = aversão a risco; AUD acompanha commodities).
+- **Macroeconomia**: juros dos EUA, inflação, postura do Fed e agenda do dia, resumidos em como afetam o ouro.
 - **Agenda**: eventos econômicos relevantes do dia seguinte (inserção manual no início).
 - **Histórico**: lista dos relatórios anteriores para consulta.
-- Botão **"Gerar Nite Call"**: o usuário informa (ou confirma) OHLC do dia e gera o relatório.
+- Botão **"Gerar Nite Call"**: o usuário informa OHLC do GC e o fechamento/variação de VIX, DXY, JPY/USD e AUD/USD e gera o relatório.
 - Visual escuro, estilo terminal de trading, com destaques em dourado.
 
 ## Fluxo
@@ -19,13 +21,14 @@ Fechamento do dia -> usuário informa OHLC (ou busca automática) -> cálculo do
 ```
 
 ## Detalhes técnicos
-- Lovable Cloud: tabela `nite_calls` (data, open, high, low, close, pivôs, viés, texto do cenário, eventos).
+- Lovable Cloud: tabela `nite_calls` (data, OHLC do GC, pivôs, valores de VIX/DXY/JPYUSD/AUDUSD, notas macro, viés, texto do cenário, eventos).
 - Cálculo de pivôs clássicos no código (testes unitários para as fórmulas).
+- Viés combinado: pontuação simples a partir da direção de DXY, VIX, JPY e AUD (com testes), entregue à IA junto com os níveis.
 - Texto do cenário via Lovable AI Gateway em função de servidor.
 - Rotas: `/` (relatório mais recente), `/historico`, `/call/$data`.
 - Dados de preço: primeira versão com entrada manual de OHLC; integração com fonte de cotações (ex.: API de mercado) fica como etapa opcional, pois exige chave.
 
 ## Ideias opcionais
-- Busca automática de cotações do GC.
+- Busca automática de cotações do GC, VIX, DXY, JPY e AUD.
 - Envio do relatório por e-mail ou Telegram toda noite.
 - Gráfico de candles com os níveis desenhados.
