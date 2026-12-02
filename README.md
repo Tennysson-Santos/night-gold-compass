@@ -1,6 +1,6 @@
 # Night Call
 
-criar um nite call para operar ouro GC na comex
+criar um night call para operar ouro GC na comex
 
 ## Development
 
